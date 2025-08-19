@@ -1,0 +1,57 @@
+name: dockercompose1920006957887339859
+services:
+  productivity:
+    build:
+      context: D:\software\gitlab\smi-productivity-ui_20250717\Productivity
+      dockerfile: Productivity/Dockerfile
+    container_name: productivity-ui
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: https://+:443;http://+:80
+    image: productivity
+    networks:
+      default: null
+    ports:
+      - mode: ingress
+        target: 80
+        published: "9074"
+        protocol: tcp
+      - mode: ingress
+        target: 443
+        published: "7443"
+        protocol: tcp
+      - mode: ingress
+        target: 80
+        protocol: tcp
+      - mode: ingress
+        target: 443
+        protocol: tcp
+    restart: always
+    volumes:
+      - type: bind
+        source: /etc/localtime
+        target: /etc/localtime
+        read_only: true
+        bind:
+          create_host_path: true
+      - type: bind
+        source: /etc/timezone
+        target: /etc/timezone
+        read_only: true
+        bind:
+          create_host_path: true
+      - type: bind
+        source: C:\Users\Indri\AppData\Roaming/Microsoft/UserSecrets
+        target: /root/.microsoft/usersecrets
+        read_only: true
+        bind:
+          create_host_path: true
+      - type: bind
+        source: C:\Users\Indri\AppData\Roaming/ASP.NET/Https
+        target: /root/.aspnet/https
+        read_only: true
+        bind:
+          create_host_path: true
+networks:
+  default:
+    name: dockercompose1920006957887339859_default

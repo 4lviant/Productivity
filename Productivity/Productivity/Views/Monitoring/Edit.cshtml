@@ -1,0 +1,168 @@
+﻿@{
+    ViewData["Title"] = "Edit - Monitoring";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@model MonitoringViewModel
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <form method="post" asp-action="Edit" autocomplete="off">
+                <div class="card-header">
+                    <h4><i class="fas fa-check-square"></i> Modify your Monitoring data today! </h4>
+                    <div class="card-header-action">
+                        <a href="@Url.Action("Index", "Monitoring")" class="btn btn-outline-warning float-right"><img src="~/img/Vector Icon/[Productivity] Return to List Vector Icon.svg" /> Back To List</a>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group" hidden>
+                                <input asp-for="UpdateBy" type="text" class="form-control" value="@User.Identity.Name">
+                                <input asp-for="UpdateDate" type="text" class="form-control" value="@DateTime.Now">
+                            </div>
+                            <div class="form-group">
+                                <label>NIK Employee<span class="text-danger">*</span></label>
+                                <input asp-for="ID" type="text" class="form-control" hidden>
+                                <input asp-for="NIK" type="text" class="form-control" required>
+                                <span asp-validation-for="NIK" class="text-danger"></span>
+                            </div>
+                            <div class="form-group">
+                                <label>Case ID<span class="text-danger">*</span></label>
+                                <div class="input-group">
+                                    <input input asp-for="CaseID" type="text" class="form-control" id="caseid" required>
+                                    <div class="input-group-append">
+                                        <button type="button" class="btn btn-primary" id="btnSearchCases"><i class="fas fa-search"></i></button>
+                                    </div>
+                                    <span asp-validation-for="CaseID" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Policy No<span class="text-danger">*</span></label>
+                                <input asp-for="PolicyNo" type="text" class="form-control" id="policyNo" readonly required>
+                                <span asp-validation-for="PolicyNo" class="text-danger"></span>
+                            </div>
+                            <div class="form-group">
+                                <label>Member Name<span class="text-danger">*</span></label>
+                                <input asp-for="MemberName" type="text" class="form-control" id="memberName" readonly required>
+                                <span asp-validation-for="MemberName" class="text-danger"></span>
+                            </div>
+                            <div class="form-group">
+                                <label>Member No<span class="text-danger">*</span></label>
+                                <input asp-for="MemberNo" type="text" class="form-control" id="memberNo" readonly required>
+                                <span asp-validation-for="MemberNo" class="text-danger"></span>
+                            </div>
+                            <div class="form-group">
+                                <label>MedicalService<span class="text-danger">*</span></label>
+                                <input asp-for="MedicalServiceID" type="text" class="form-control" id="medicalServiceID" hidden>
+                                <input asp-for="MedicalServiceName" type="text" class="form-control" id="medicalServiceName" readonly required>
+                                <span asp-validation-for="MedicalServiceName" class="text-danger"></span>
+                            </div>
+
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>Provider<span class="text-danger">*</span></label>
+                                <input asp-for="ProviderID" type="text" class="form-control" id="providerID" hidden>
+                                <input asp-for="ProviderName" type="text" class="form-control" id="providerName" readonly required>
+                                <span asp-validation-for="ProviderName" class="text-danger"></span>
+                            </div>
+                            <div class="form-group">
+                                <label>PolicyInformation<span class="text-danger">*</span></label>
+                                <input asp-for="PolicyInformationID" type="text" class="form-control" id="policyInformationID" hidden>
+                                <input asp-for="PolicyInformation" type="text" class="form-control" id="policyInformation" readonly required>
+                                <span asp-validation-for="PolicyInformation" class="text-danger"></span>
+                            </div>
+                            <div class="form-group">
+                                <label>Addmission Date<span class="text-danger">*</span></label>
+                                <div class="input-group">
+                                    <div class="input-group-prepend">
+                                        <div class="input-group-text">
+                                            <img src="~/img/Vector Icon/[Productivity] Calendar for Date Picker.svg" />
+                                        </div>
+                                    </div>
+                                    <input asp-for="AdmissionDate" type="text" class="form-control" id="admissionDate" readonly required>
+                                    <span asp-validation-for="AdmissionDate" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Status</label>
+                                <input asp-for="StatusID" type="text" class="form-control" id="statusID" hidden>
+                                <input asp-for="StatusName" type="text" class="form-control" id="statusName" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label>Remark</label>
+                                <textArea asp-for="Remark" type="text" class="form-control"></textArea>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="card-footer text-right">
+                    <a href="@Url.Action("Index", "Monitoring")" class="btn btn-danger">Cancel</a>
+                    <button class="btn btn-primary">Submit</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+<script>
+    function formatDate(date) {
+        const year = date.getFullYear();
+        const month = String(date.getMonth() + 1).padStart(2, '0'); // Months are zero-based
+        const day = String(date.getDate()).padStart(2, '0');
+        const hours = String(date.getHours()).padStart(2, '0');
+        const minutes = String(date.getMinutes()).padStart(2, '0');
+        return `${year}-${month}-${day} ${hours}:${minutes}`;
+    }
+
+    $('#btnSearchCases').click(function () {
+        var cardVal = $("#caseid").val();
+        if (!cardVal) {
+            iziToast.error({
+                message: "Please enter a Case Id.",
+                position: "topRight",
+                timeout: 5000
+            });
+        } else {
+            $.ajax({
+                url: '@Url.Action("SearchbyCaseId", "Monitoring")',
+                type: 'GET',
+                contentType: "application/json; charset=utf-8",
+                dataType: "JSON",
+                data: {
+                    "CaseId": $("#caseid").val()
+                },
+                success: function (result) {
+                    console.log(result);
+                    $("#policyNo").val(result.policyNo);
+                    const admissionDate = new Date(result.admissionDate);
+                    const formattedDate = formatDate(admissionDate);
+                    $("#admissionDate").val(formattedDate);
+                    $("#medicalServiceID").val(result.medicalServiceID);
+                    $("#medicalServiceName").val(result.medicalServiceName);
+                    $("#memberName").val(result.memberName);
+                    $("#memberNo").val(result.memberNo);
+                    $("#policyInformation").val(result.policyInformation);
+                    $("#policyInformationID").val(result.policyInformationID);
+                    $("#providerID").val(result.providerID);
+                    $("#providerName").val(result.providerName);
+                    $("#statusID").val(result.statusID);
+                    $("#statusName").val(result.statusName);
+                },
+                error: function (error) {
+                    iziToast.error({
+                        message: "failed get data",
+                        position: "topRight",
+                        timeout: 5000
+                    });
+                }
+            });
+        }
+
+    });
+
+</script>

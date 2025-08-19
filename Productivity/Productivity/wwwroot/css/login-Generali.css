@@ -1,0 +1,91 @@
+﻿body {
+    background-color: #38201E !important;
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+.login-container {
+    background-color: white !important;
+    padding: 40px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    width: 400px;
+    /*width: 250px;*/
+}
+
+.logo {
+    width: 150px;
+    margin-bottom: 20px;
+}
+
+input[type="Email"],
+input[type="Text"],
+input[type="password"] {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    box-sizing: border-box;
+    border-radius: 4px;
+}
+
+button {
+    background-color: #aa1b17 !important;
+    color: white;
+    padding: 14px 20px;
+    margin: 20px 0;
+    border: none;
+    cursor: pointer;
+    width: 100%;
+    border-radius: 4px;
+}
+
+
+    button:hover {
+        opacity: 0.8;
+        color: #aa1b17 !important;
+        background-color: #f8f9fa !important;
+        border-color: #aa1b17 !important;
+        box-shadow: 0 0 0 0.2rem rgba(115, 116, 128, 0.5);
+    }
+
+    button:focus, button.focus {
+        color: #aa1b17 !important;
+        background-color: #f8f9fa !important;
+        border-color: #f8f9fa !important;
+        box-shadow: 0 0 0 0.2rem rgba(115, 116, 128, 0.5);
+    }
+
+.reset-password {
+    color: #aa1b17;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.password-container {
+    position: relative;
+}
+
+    .password-container input[type="password"] {
+        padding-right: 30px;
+    }
+
+    .password-container i {
+        position: absolute;
+        right: 10px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #aaa;
+    }
+
+.div_costum_vidio {
+    width: 100%;
+    max-width: 450px;
+}
+
+

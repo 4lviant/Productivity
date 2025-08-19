@@ -1,0 +1,131 @@
+﻿@using System.Linq
+@using Microsoft.AspNetCore.Razor.TagHelpers
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    int counter = 0;
+}
+
+@model MonitoringSearch
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <form method="get" asp-action="Index">
+                <div class="card-header">
+                    <h4><img src="~/img/Vector Icon/[Productivity] Monitoring Symbol.svg" /> Monitoring record history</h4>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                                <label for="EmployeeName">Employee Name</label>
+                                <input type="text" asp-for="EmployeeName" class="form-control">
+                        </div>
+                        <div class="form-group">
+                                <label for="Hospital">Hospital</label>
+                                <input type="text" asp-for="Hospital" class="form-control">
+                        </div>
+                    </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="IdCategory">Policy Information</label>
+                                <input type="text" asp-for="PolicyInfo" class="form-control">
+                            </div>
+                            <div class="form-group">
+                                <label>Range Created Date</label>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="input-group">
+                                            <div class="input-group-prepend">
+                                                <div class="input-group-text">
+                                                    <img src="~/img/Vector Icon/[Productivity] Calendar for Date Picker.svg" />
+                                                </div>
+                                            </div>
+                                            <input type="text" asp-for="StartDate" name="StartDate" class="form-control datepicker">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="input-group">
+                                            <div class="input-group-prepend">
+                                                <div class="input-group-text">
+                                                    <img src="~/img/Vector Icon/[Productivity] Calendar for Date Picker.svg" />
+                                                </div>
+                                            </div>
+                                            <input type="text" asp-for="EndDate" name="EndDate" class="form-control datepicker">
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                            </div>
+                        </div>
+                    </div>
+                
+                </div>
+                <div class="card-footer text-right">
+                    <a class="btn btn-danger" href="@Url.Action("Index", "Monitoring")">Clear</a>
+                    <button class="btn btn-primary">Search</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-striped" id="table-2">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Action</th>
+                                        <th scope="col">#</th>
+                                        <th scope="col" style="min-width:150px">Case ID</th>
+                                        <th scope="col" style="min-width:150px">No Policy</th>
+                                        <th scope="col" style="min-width:150px">Member Name</th>
+                                        <th scope="col" style="min-width:150px">Addmission Date</th>
+                                        <th scope="col" style="min-width:150px">Status</th>
+                                        <th scope="col" style="min-width:150px">Create Date</th>
+                                        <th scope="col" style="min-width:150px">Create By</th>
+                                        <th scope="col" style="min-width:150px">Update Date</th>
+                                        <th scope="col" style="min-width:150px">Update By</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var item in ViewBag.Monitoring)
+                                    {
+                                        counter++;
+                                        string UpdateDate = item.UpdateDate != null ? Convert.ToDateTime(item.UpdateDate).ToString("yyyy-MM-dd HH:mm:ss") : "";
+                                        <tr>
+                                            <td>
+                                                <div class="dropdown d-inline">
+                                                    <button class="btn btn-outline-secondary dropdown-toggle" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                                        <img src="~/img/Vector Icon/[Productivity] Action Symbol.svg" />
+                                                    </button>
+                                                    <div class="dropdown-menu">
+                                                        <a class="dropdown-item" href="@Url.Action("Detail", "Monitoring", new { Id = @item.ID })">Detail</a>
+                                                        <a class="dropdown-item" href="@Url.Action("Edit", "Monitoring", new { Id = @item.ID })">Edit</a>
+                                                        <a class="dropdown-item" onclick="confirm_modal('/Monitoring/Delete?Id=@item.ID')">Delete</a>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td>@counter</td>
+                                            <td>@item.CaseID</td>
+                                            <td>@item.PolicyNo</td>
+                                            <td>@item.MemberName</td>
+                                            <td>@Convert.ToDateTime(item.AdmissionDate).ToString("yyyy-MM-dd HH:mm:ss")</td>
+                                            <td>@item.StatusName</td>
+                                            <td>@Convert.ToDateTime(item.CreatedDate).ToString("yyyy-MM-dd HH:mm:ss")</td>
+                                            <td>@item.CreatedBy</td>
+                                            <td>@UpdateDate</td>
+                                            <td>@item.UpdateBy</td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

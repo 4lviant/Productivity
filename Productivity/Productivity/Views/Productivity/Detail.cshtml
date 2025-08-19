@@ -1,0 +1,112 @@
+﻿@{
+    ViewData["Title"] = "Detail - Productivity";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@model ProductivityViewModel
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <form method="post" asp-action="Detail">
+                <div class="card-header">
+                    <h4>
+                        <i class="fas fa-check-square"></i> Check your productivity data today!
+                    </h4>
+                    <div class="card-header-action">
+                        <a href="@Url.Action("Index", "Productivity")" class="btn btn-outline-warning float-right"><img src="~/img/Vector Icon/[Productivity] Return to List Vector Icon.svg" /> Back To List</a>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group" hidden>
+                                <input asp-for="ID" type="text" class="form-control">
+                                <input asp-for="UpdateBy" type="text" class="form-control" value="@User.Identity.Name">
+                                <input asp-for="UpdateDate" type="text" class="form-control" value="@DateTime.Now">
+                            </div>
+                            <div class="form-group">
+                                <label>NIK Employee<span class="text-danger">*</span></label>
+                                <input asp-for="NIK" type="text" class="form-control" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label>Category<span class="text-danger">*</span></label>
+                                <select asp-for="CategoryId" class="form-control select2" disabled>
+                                    <option value="" disabled selected>-- Select Category --</option>
+                                    @foreach (var category in ViewBag.Category)
+                                    {
+                                        <option value="@category.id">@category.name</option>
+                                    }
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Asurance<span class="text-danger">*</span></label>
+                                <input asp-for="Asurance" type="text" class="form-control" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label>Card No<span class="text-danger">*</span></label>
+                                <input asp-for="CardNo" type="text" class="form-control" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label>Participant Name<span class="text-danger">*</span></label>
+                                <input asp-for="Name" type="text" class="form-control" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label>Hospital<span class="text-danger">*</span></label>
+                                <input asp-for="Hospital" type="text" class="form-control" readonly>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>Addmission Date<span class="text-danger">*</span></label>
+                                <div class="input-group">
+                                    <div class="input-group-prepend">
+                                        <div class="input-group-text">
+                                            <img src="~/img/Vector Icon/[Productivity] Calendar for Date Picker.svg" />
+                                        </div>
+                                    </div>
+                                    <input type="text" class="form-control" value="@Convert.ToDateTime(Model.AdmissionDate).ToString("yyyy-MM-dd yyyy-MM-dd HH:mm")" readonly>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Medical Information Received Date<span class="text-danger">*</span></label>
+                                <div class="input-group">
+                                    <div class="input-group-prepend">
+                                        <div class="input-group-text">
+                                            <img src="~/img/Vector Icon/[Productivity] Calendar for Date Picker.svg" />
+                                        </div>
+                                    </div>
+                                    <input type="text" class="form-control" value="@Convert.ToDateTime(Model.MedicalInformationReceivedDate).ToString("yyyy-MM-dd yyyy-MM-dd HH:mm")" readonly>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>LOG/LOR/GOP/JSPT Issue Date<span class="text-danger">*</span></label>
+                                <div class="input-group">
+                                    <div class="input-group-prepend">
+                                        <div class="input-group-text">
+                                            <img src="~/img/Vector Icon/[Productivity] Calendar for Date Picker.svg" />
+                                        </div>
+                                    </div>
+                                    <input type="text" class="form-control" value="@Convert.ToDateTime(Model.IssueDate).ToString("yyyy-MM-dd yyyy-MM-dd HH:mm")" readonly>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Issue LOG/LOR/GOP</label>
+                                <div class="input-group mb-2">
+                                    <input asp-for="IssueRangeTime" type="text" maxlength="2" class="form-control text-right" id="IssueRangeTime" readonly>
+                                    <div class="input-group-append">
+                                        <div class="input-group-text">Minutes</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>SLA</label>
+                                <input asp-for="SLA" type="text" class="form-control" readonly>
+                            </div>
+                        </div>
+                    </div>                
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

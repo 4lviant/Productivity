@@ -1,0 +1,84 @@
+﻿@{
+    ViewData["Title"] = "Detail - Monitoring";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@model MonitoringViewModel
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <form method="post" asp-action="Detail">
+                <div class="card-header">
+                    <h4>
+                        <i class="fas fa-check-square"></i> Check your Monitoring data today!
+                    </h4>
+                    <div class="card-header-action">
+                        <a href="@Url.Action("Index", "Monitoring")" class="btn btn-outline-warning float-right"><img src="~/img/Vector Icon/[Productivity] Return to List Vector Icon.svg" /> Back To List</a>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>NIK Employee<span class="text-danger">*</span></label>
+                                <input asp-for="NIK" type="text" class="form-control">
+                            </div>
+                            <div class="form-group">
+                                <label>CaseID<span class="text-danger">*</span></label>
+                                <input asp-for="CaseID" type="text" class="form-control" id="caseid">
+                            </div>
+                            <div class="form-group">
+                                <label>Policy No<span class="text-danger">*</span></label>
+                                <input asp-for="PolicyNo" type="text" class="form-control" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label>Member Name<span class="text-danger">*</span></label>
+                                <input asp-for="MemberName" type="text" class="form-control" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label>Member No<span class="text-danger">*</span></label>
+                                <input asp-for="MemberNo" type="text" class="form-control" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label>MedicalService<span class="text-danger">*</span></label>
+                                <input asp-for="MedicalServiceName" type="text" class="form-control" readonly>
+                            </div>
+
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>Provider<span class="text-danger">*</span></label>
+                                <input asp-for="ProviderName" type="text" class="form-control" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label>PolicyInformation<span class="text-danger">*</span></label>
+                                <input asp-for="PolicyInformation" type="text" class="form-control" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label>Addmission Date<span class="text-danger">*</span></label>
+                                <div class="input-group">
+                                    <div class="input-group-prepend">
+                                        <div class="input-group-text">
+                                            <img src="~/img/Vector Icon/[Productivity] Calendar for Date Picker.svg" />
+                                        </div>
+                                    </div>
+                                    <input asp-for="AdmissionDate" type="text" class="form-control" readonly>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Status</label>
+                                <input asp-for="StatusName" type="text" class="form-control" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label>Remark</label>
+                                <textArea asp-for="Remark" type="text" class="form-control" readonly>@Model.Remark</textArea>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

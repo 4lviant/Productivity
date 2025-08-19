@@ -1,0 +1,8 @@
+{
+  "runtimeOptions": {
+    "additionalProbingPaths": [
+      "C:\\Users\\Indri\\.dotnet\\store\\|arch|\\|tfm|",
+      "C:\\Users\\Indri\\.nuget\\packages"
+    ]
+  }
+}

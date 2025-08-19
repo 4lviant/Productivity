@@ -1,0 +1,78 @@
+﻿@using System.Linq
+@using Microsoft.AspNetCore.Razor.TagHelpers
+@{
+    ViewData["Title"] = "Reporting - Productivity";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    int counter = 0;
+    int currentYear = DateTime.Now.Year;
+}
+
+@model ReportSearch
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+                <div class="card-header">
+                    <h4><img src="~/img/Vector Icon/[Productivity] Reporting Symbol.svg" /> Welcome to reporting - Access and download your team's activity data effortlessly. Stay informed and track productivitywith ease.</h4>
+                </div>
+        </div>
+        <div class="card">
+            <form method="get" asp-action="Download">               
+                <div class="card-body">
+                    <div class="row">
+                        @if (ViewBag.RoleID == "1")
+                        {
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <select asp-for="Username" class="form-control select2">
+                                        <option value="" disabled selected>-- Select User --</option>
+                                        @foreach (var Users in ViewBag.UsersOps)
+                                        {
+                                            <option value="@Users.FullName">@Users.FullName</option>
+                                        }
+                                    </select>
+                                </div>
+                            </div>
+                        }
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <select asp-for="Month" class="form-control select2">
+                                    <option value="" disabled selected>-- Select Month --</option>                                   
+                                    <option value="1">January</option>
+                                    <option value="2">February</option>
+                                    <option value="3">March</option>
+                                    <option value="4">April</option>
+                                    <option value="5">May</option>
+                                    <option value="6">June</option>
+                                    <option value="7">July</option>
+                                    <option value="8">August</option>
+                                    <option value="9">September</option>
+                                    <option value="10">October</option>
+                                    <option value="11">November</option>
+                                    <option value="12">December</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-3">                           
+                            <div class="form-group">
+                                <select asp-for="Year" class="form-control select2">
+                                    <option value="" disabled selected>-- Select Year --</option>
+                                    @for (int i = 0; i < 10; i++)
+                                    {
+                                        int year = currentYear - i;
+                                        <option value="@year">@year</option>
+                                    }
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <div class="form-group">                          
+                                <button class="btn btn-primary"><i class="fa fa-download"></i>&nbsp;Download</button>
+                            </div>
+                        </div>
+                    </div>                
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

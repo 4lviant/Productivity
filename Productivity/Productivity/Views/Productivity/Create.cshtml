@@ -1,0 +1,243 @@
+﻿@{
+    ViewData["Title"] = "Create - Productivity";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@model ProductivityViewModel
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <form method="post" asp-action="Create" autocomplete="off">
+                <div class="card-header">
+                    <h4><i class="fas fa-check-square"></i> Submit your productivity data today! </h4>
+
+                    <div class="card-header-action">
+                        <a href="@Url.Action("Index", "Productivity")" class="btn btn-outline-warning float-right"><img src="~/img/Vector Icon/[Productivity] Return to List Vector Icon.svg" /> Back To List</a>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group" hidden>
+                                <input asp-for="CreatedBy" type="text" class="form-control" value="@User.Identity.Name">
+                                <input asp-for="CreatedDate" type="text" class="form-control" value="@DateTime.Now">
+                            </div>
+                            <div class="form-group">
+                                <label>NIK Employee<span class="text-danger">*</span></label>
+                                <input asp-for="NIK" type="text" class="form-control" required>
+                                <span asp-validation-for="NIK" class="text-danger"></span>
+                            </div>
+                            <div class="form-group">
+                                <label>Category<span class="text-danger">*</span></label>
+                                <select asp-for="CategoryId" class="form-control select2" id="CategoryId" required>
+                                    <option value="" disabled selected>-- Select Category --</option>
+                                    @foreach (var category in ViewBag.Category)
+                                    {
+                                        <option value="@category.id">@category.name</option>
+                                    }
+                                </select>
+                                <span asp-validation-for="CategoryId" class="text-danger"></span>
+                            </div>
+                            <div class="form-group">
+                                <label>Card No<span class="text-danger">*</span></label>
+                                <div class="input-group">
+                                    <input input asp-for="CardNo" type="text" class="form-control" id="CardNo" required>
+                                    <div class="input-group-append">
+                                        <button type="button" class="btn btn-primary" id="btnSearchCardNo"><i class="fas fa-search"></i></button>
+                                    </div>
+                                    <span asp-validation-for="CardNo" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Participant Name<span class="text-danger">*</span></label>
+                                <input asp-for="Name" type="text" class="form-control" id="MemberName" readonly required>
+                                <span asp-validation-for="Name" class="text-danger"></span>
+                            </div>
+                            <div class="form-group">
+                                <label>Asurance<span class="text-danger">*</span></label>
+                                <input asp-for="Asurance" type="text" class="form-control" id="AsuranceName" readonly required>
+                                <span asp-validation-for="Asurance" class="text-danger"></span>
+                            </div> 
+                            <div class="form-group">
+                                <label>Hospital<span class="text-danger">*</span></label>
+                                <select asp-for="Hospital" class="form-control select2" id="ProviderId" required>
+                                    <option value="" disabled selected>-- Select Hospital --</option>
+                                    @foreach (var Hospital in ViewBag.Provider)
+                                    {
+                                        <option value="@Hospital.HospitalName">@Hospital.HospitalName</option>
+                                    }
+                                </select>
+                                <span asp-validation-for="Hospital" class="text-danger"></span>
+                            </div>
+                            
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>Addmission Date<span class="text-danger">*</span></label>
+                                <div class="input-group">
+                                    <div class="input-group-prepend">
+                                        <div class="input-group-text">
+                                            <img src="~/img/Vector Icon/[Productivity] Calendar for Date Picker.svg" />
+                                        </div>
+                                    </div>
+                                    <input asp-for="AdmissionDate" type="text" class="form-control datetimepicker" required>
+                                    <span asp-validation-for="AdmissionDate" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Medical Information Received Date<span class="text-danger">*</span></label>
+                                <div class="input-group">
+                                    <div class="input-group-prepend">
+                                        <div class="input-group-text">
+                                            <img src="~/img/Vector Icon/[Productivity] Calendar for Date Picker.svg" />
+                                        </div>
+                                    </div>
+                                    <input asp-for="MedicalInformationReceivedDate" type="text" class="form-control datetimepicker" id="ReceivedDate" required>
+                                    <span asp-validation-for="MedicalInformationReceivedDate" class="text-danger"></span>
+                                </div>
+                            </div>                            
+                            <div class="form-group">
+                                <label>LOG/LOR/GOP/JSPT Issue Date<span class="text-danger">*</span></label>
+                                <div class="input-group">
+                                    <div class="input-group-prepend">
+                                        <div class="input-group-text">
+                                            <img src="~/img/Vector Icon/[Productivity] Calendar for Date Picker.svg" />
+                                        </div>
+                                    </div>
+                                    <input asp-for="IssueDate" type="text" class="form-control datetimepicker" id="IssueDate" required>
+                                    <span asp-validation-for="IssueDate" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Issue LOG/LOR/GOP</label>
+                                <div class="input-group mb-2">                                    
+                                    <input asp-for="IssueRangeTime" type="text" maxlength="2" class="form-control text-right" id="IssueRangeTime" readonly>
+                                    <div class="input-group-append">
+                                        <div class="input-group-text">Minutes</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>SLA</label>
+                                <input asp-for="SLA" type="text" class="form-control" id="SLA" readonly>
+                            </div>
+                        </div>
+                    </div>
+                
+                </div>
+                <div class="card-footer text-right">
+                    <a href="@Url.Action("Index", "Productivity")" class="btn btn-danger">Cancel</a>
+                    <button class="btn btn-primary">Submit</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    $('#btnSearchCardNo').click(function () {        
+        var cardVal = $("#CardNo").val();
+        if (!cardVal) {
+            iziToast.error({
+                message: "Please enter a Card Number.",
+                position: "topRight",
+                timeout: 5000
+            });
+        } else {
+            $.ajax({
+                url: '@Url.Action("SearchbyCardNo", "Productivity")',
+                type: 'GET',
+                contentType: "application/json; charset=utf-8",
+                dataType: "JSON",
+                data: {
+                    "CardNo": $("#CardNo").val()
+                },
+                success: function (result) {
+                    console.log(result);
+                    $("#MemberName").val(result.name);
+                    $("#AsuranceName").val(result.asurance);
+                },
+                error: function (error) {
+                    iziToast.error({
+                        message: "failed get data",
+                        position: "topRight",
+                        timeout: 5000
+                    });
+                }
+            });
+        }
+        
+    });
+
+    $(document).ready(function () {
+
+        $('#ReceivedDate').on('change', function () {
+            calcultaterangetime();
+           
+        });
+        $('#IssueDate').on('change', function () {
+            calcultaterangetime();
+            
+        });
+        $('#CategoryId').on('change', function () {            
+            calcultaterangetime();
+        });
+        function calcultaterangetime(){
+            var selectedText = $('#CategoryId option:selected').text();
+            const startInput = $('#ReceivedDate').val();
+            const endInput = $('#IssueDate').val();            
+
+            if (!startInput || !endInput) {
+                return;
+            }
+
+            const startDate = new Date(startInput);
+            const endDate = new Date(endInput);
+            console.log(startDate);
+            console.log(endDate);
+            if (endDate < startDate) {
+                return;
+            }
+
+            const diffMs = endDate - startDate;
+            const diffMinutes = Math.floor(diffMs / (1000 * 60));
+            $('#IssueRangeTime').val(diffMinutes);
+
+            if (!isNaN(diffMinutes) && selectedText != null) {
+                if (selectedText == 'LOG') {
+                    if (diffMinutes <= 30) {
+                        $('#SLA').val('Achieve');
+                    }
+                    else {
+                        $('#SLA').val('Not Achieve');
+                    }
+                }
+                else if (selectedText == 'GOP') {
+                    if (diffMinutes <= 60) {
+                        $('#SLA').val('Achieve');
+                    }
+                    else {
+                        $('#SLA').val('Not Achieve');
+                    }
+                }
+                else if (selectedText == 'Approval Tindakan') {
+                    if (diffMinutes <= 30) {
+                        $('#SLA').val('Achieve');
+                    }
+                    else {
+                        $('#SLA').val('Not Achieve');
+                    }
+                }
+                else{
+                    $('#SLA').val('');
+                }
+            }
+            else {
+                $('#SLA').val('');
+            }
+        }
+        
+    });
+    
+</script>

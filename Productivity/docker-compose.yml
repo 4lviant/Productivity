@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  productivity:
+    container_name: productivity-ui
+    image: ${DOCKER_REGISTRY-}productivity
+    restart: always
+    build:
+      context: .
+      dockerfile: Productivity/Dockerfile
+    ports:
+      - "9074:80"
+      - "7443:443"
+    volumes:
+      - "/etc/localtime:/etc/localtime:ro"
+      - "/etc/timezone:/etc/timezone:ro"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=${ASPNETCORE_ENVIRONMENT:-Development}
